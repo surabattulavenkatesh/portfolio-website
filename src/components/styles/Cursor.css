@@ -1,5 +1,6 @@
 .cursor-main {
   --size: 0px;
+  display: none;
   position: fixed;
   top: calc(var(--size) / -2);
   left: calc(var(--size) / -2);
@@ -25,6 +26,7 @@
 }
 @media only screen and (min-width: 600px) {
   .cursor-main {
+    display: block;
     --size: 50px;
   }
   .cursor-disable {

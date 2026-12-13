@@ -44,9 +44,19 @@ const works = [
 
 const Work = () => {
   const trackRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const goToRef = useRef<(delta: number) => void>(() => {});
   const [index, setIndex] = useState(0);
   const [cardWidth, setCardWidth] = useState(0);
   const maxIndex = works.length - 1;
+
+  const goTo = (delta: number) => {
+    const card = trackRef.current?.querySelector(".work-box");
+    const width = card?.getBoundingClientRect().width ?? cardWidth;
+    if (width > 0) setCardWidth(width);
+    setIndex((current) => Math.max(0, Math.min(maxIndex, current + delta)));
+  };
+  goToRef.current = goTo;
 
   useEffect(() => {
     const card = trackRef.current?.querySelector(".work-box");
@@ -65,12 +75,28 @@ const Work = () => {
     };
   }, []);
 
-  const goTo = (delta: number) => {
-    const card = trackRef.current?.querySelector(".work-box");
-    const width = card?.getBoundingClientRect().width ?? cardWidth;
-    if (width > 0) setCardWidth(width);
-    setIndex((current) => Math.max(0, Math.min(maxIndex, current + delta)));
-  };
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    let startX = 0;
+    let startY = 0;
+    const onStart = (event: TouchEvent) => {
+      startX = event.changedTouches[0].clientX;
+      startY = event.changedTouches[0].clientY;
+    };
+    const onEnd = (event: TouchEvent) => {
+      const dx = event.changedTouches[0].clientX - startX;
+      const dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+      goToRef.current(dx < 0 ? 1 : -1);
+    };
+    viewport.addEventListener("touchstart", onStart, { passive: true });
+    viewport.addEventListener("touchend", onEnd, { passive: true });
+    return () => {
+      viewport.removeEventListener("touchstart", onStart);
+      viewport.removeEventListener("touchend", onEnd);
+    };
+  }, []);
 
   return (
     <div className="work-section" id="work">
@@ -89,7 +115,7 @@ const Work = () => {
           >
             <MdChevronLeft />
           </button>
-          <div className="work-viewport">
+          <div className="work-viewport" ref={viewportRef}>
             <div
               className="work-flex"
               ref={trackRef}

@@ -86,7 +86,15 @@ a.contact-social {
   }
   .contact-section {
     margin-top: 50px;
-    padding-bottom: 50px;
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+  .contact-section h3 {
+    font-size: clamp(28px, 8vw, 40px);
+  }
+  .contact-box a,
+  .contact-flex p,
+  .contact-box h2 {
+    overflow-wrap: anywhere;
   }
   .contact-container {
     width: calc(100% - 25px);

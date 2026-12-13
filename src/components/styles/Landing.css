@@ -4,6 +4,7 @@
   margin: auto;
   position: relative;
   height: var(--vh);
+  overflow-x: hidden;
 }
 .landing-container {
   width: var(--cWidth);
@@ -99,7 +100,7 @@
 }
 .character-model {
   height: 80%;
-  height: 80vh;
+  height: 58vh;
   position: absolute;
   max-width: 1920px;
   max-height: 1080px;
@@ -112,7 +113,7 @@
 }
 .character-model::after {
   content: "";
-  width: 100vw;
+  width: 100%;
   height: 250px;
   background-image: linear-gradient(
     to bottom,
@@ -127,7 +128,7 @@
 }
 .character-model::before {
   content: "";
-  width: 100vw;
+  width: 100%;
   height: 700px;
   background-color: var(--backgroundColor);
   top: 100%;
@@ -156,10 +157,15 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
 }
+@media (pointer: coarse) {
+  .character-hover {
+    pointer-events: none;
+  }
+}
 .landing-intro {
   position: absolute;
   z-index: 9;
-  top: 12%;
+  top: 72px;
   left: 0;
 }
 .landing-intro h2 {
@@ -173,8 +179,8 @@
 .landing-intro h1 {
   margin: 0;
   letter-spacing: 2px;
-  font-size: 28px;
-  line-height: 28px;
+  font-size: clamp(22px, 7vw, 28px);
+  line-height: 1.05;
   font-weight: 500;
   font-family: "Geist", sans-serif;
 }
@@ -182,7 +188,6 @@
 .landing-intro h1 span {
   display: block;
   letter-spacing: 0.5px;
-  white-space: nowrap;
   font-size: 0.86em;
   line-height: 1.05;
 }
@@ -195,17 +200,16 @@
   position: absolute;
   right: 50%;
   transform: translateX(50%);
-  bottom: 40px;
+  bottom: 72px;
   top: inherit;
   z-index: 9;
 }
 .landing-info h3 {
-  font-size: 18px;
+  font-size: clamp(14px, 4.5vw, 18px);
   letter-spacing: 1px;
   font-weight: 300;
   color: var(--accentColor);
   margin: 0;
-  white-space: nowrap;
 }
 .landing-info h2 {
   margin: 0;
@@ -227,8 +231,8 @@
 }
 h2.landing-info-h2 {
   color: #c481ff;
-  font-size: 42px;
-  width: 120%;
+  font-size: clamp(28px, 8vw, 42px);
+  width: 100%;
   margin: 0;
   font-family: "Geist", sans-serif;
   font-weight: 600;

@@ -80,3 +80,23 @@
     height: 84px;
   }
 }
+
+@media screen and (max-width: 600px) {
+  .tech-grid {
+    gap: 16px 12px;
+  }
+
+  .tech-item {
+    width: 72px;
+    gap: 8px;
+  }
+
+  .tech-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .tech-item span {
+    font-size: 12px;
+  }
+}

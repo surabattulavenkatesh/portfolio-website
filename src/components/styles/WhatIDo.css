@@ -290,6 +290,7 @@
     padding-bottom: 50px;
   }
   .what-box-in {
+    display: flex;
     height: 500px;
     margin-left: -50px;
   }
@@ -319,14 +320,14 @@
   }
   .what-box h2 {
     margin: 50px 0;
-    font-size: 55px;
-    line-height: 53px;
+    font-size: clamp(36px, 12vw, 55px);
+    line-height: 1.05;
   }
   .what-box:first-child {
     justify-content: left;
   }
   .what-box:last-child {
-    height: 500px;
+    height: auto;
   }
   .what-box {
     width: 500px;
@@ -338,11 +339,11 @@
   }
   .what-box-in {
     margin-left: 0px;
-    height: 450px;
+    height: auto;
   }
   .what-content h5,
   .what-content-flex {
-    opacity: 0;
+    opacity: 1;
     transition: 0.3s;
   }
   .what-noTouch:hover h5,
@@ -355,7 +356,7 @@
     padding: 30px;
   }
   .what-content p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .what-noTouch:hover,
   .what-content-active {
